@@ -1,0 +1,23 @@
+WattLedger AI — verification record
+
+PASS: Python bytecode compilation.
+PASS: 3 unittest tests (test_complete, test_missing_environment_features, test_uci_parser).
+  Test-only fixtures; no generated energy records shipped or preloaded.
+  Includes login/register, role access, CSRF, CSV upload, all three model
+  trainings, 1/24/168-hour forecasts, anomaly notification, investigation
+  closure, read receipt, replay endpoint, HTML routes, PDF/CSV export,
+  UCI appliance archive parser and household archive parser/unit conversion.
+
+PASS: Local Uvicorn HTTP server startup and login-page HTTP response.
+Browser visual verification: attempted Chromium navigation; environment browser policy
+returned ERR_BLOCKED_BY_ADMINISTRATOR. HTML route responses were tested using
+FastAPI TestClient; visual browser testing remains unverified.
+
+Not verified: actual UCI ZIP download (outbound network unavailable here),
+real dataset model performance, Windows installation, real equipment feed,
+mechanical fault ground truth. Download buttons and offline ZIP import provided.
+
+Test environment: Linux, Python 3.13.5, pandas 2.2.3, NumPy 2.3.5,
+scikit-learn 1.8.0, XGBoost 3.1.3. Windows requirements use Python 3.10-
+compatible dependency ranges; those exact installed combinations were not
+independently tested in this environment.
